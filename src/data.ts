@@ -623,7 +623,7 @@ const allProjects: Project[] = [
     folder: 'jewelry-1',
     title: { en: 'EMERALD & GOLD', fa: 'زمرد و طلا' },
     description: {
-      en: 'SPECULATIVE · A QUIET MOUNTAIN DRIVE POURED INTO A JEWELRY CAMPAIGN.',
+      en: 'Speculative · A quiet mountain drive poured into a jewelry campaign.',
       fa: 'پروژه‌ی فرضی · یک رانندگی آرام کوهستانی در قالب یک کمپین جواهر.',
     },
     sections: [
@@ -637,15 +637,15 @@ const allProjects: Project[] = [
       {
         title: { en: 'DESCRIPTION', fa: 'توضیحات' },
         body: {
-          en: 'A FICTIONAL AI JEWELRY CAMPAIGN SET BETWEEN THE DRIVER\'S SEAT AND THE OPEN ROAD. EMERALD STONES, GOLD PIECES, A BLACK BLAZER AND A VINTAGE GREEN CAR SHAPE A CALM, CONFIDENT WORLD. INDEPENDENT PROJECT, NOT AFFILIATED WITH ANY BRAND.',
+          en: 'A fictional AI jewelry campaign set between the driver\'s seat and the open road. Emerald stones, gold pieces, a black blazer and a vintage green car shape a calm, confident world. Independent project, not affiliated with any brand.',
           fa: 'یک کمپین جواهر فرضی ساخته‌شده با هوش مصنوعی، میان صندلی راننده و جاده‌ی باز. سنگ‌های زمرد، قطعات طلا، کت مشکی و یک خودروی سبز کلاسیک، دنیایی آرام و بااعتمادبه‌نفس می‌سازند. پروژه‌ی مستقل، بدون وابستگی به هیچ برندی.',
         },
       },
     ],
     tags: [
-      { en: 'CREATIVE DIRECTION', fa: 'کارگردانی خلاق' },
-      { en: 'AI ART DIRECTION', fa: 'کارگردانی هنری با هوش مصنوعی' },
-      { en: 'AI VISUALS', fa: 'تصاویر هوش مصنوعی' },
+      { en: 'Creative Direction', fa: 'کارگردانی خلاق' },
+      { en: 'AI Art Direction', fa: 'کارگردانی هنری با هوش مصنوعی' },
+      { en: 'AI Visuals', fa: 'تصاویر هوش مصنوعی' },
     ],
     tagsHeading: { en: 'SERVICES', fa: 'خدمات' },
     role: { en: 'Creative Director & AI Art Director', fa: 'کارگردان خلاق و کارگردان هنری هوش مصنوعی' },
