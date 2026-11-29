@@ -3,7 +3,7 @@ import { FolderNav } from '@/components/site/FolderNav'
 import { SectionHeading, Shell } from '@/components/site/Shell'
 import { categories, type Category } from '@/data'
 import { useLang } from '@/i18n'
-import { folderPath, folders, projectsIn } from '@/lib/folders'
+import { folderPath, folders, listedProjects } from '@/lib/folders'
 
 /** Reads `?category=` from the hash query; anything unknown means "All". */
 export function parseCategory(query: string): Category | null {
@@ -24,6 +24,8 @@ export function ProjectsPage({ category, folder = null }: { category: Category |
   }
   const node = category && folder ? (folderPath(category, folder)?.at(-1) ?? null) : null
 
+  const { items, showGrid } = listedProjects(category, node)
+
   return (
     <Shell>
       <section className="mt-14">
@@ -32,9 +34,11 @@ export function ProjectsPage({ category, folder = null }: { category: Category |
           <CategoryFilter value={category} onChange={select} />
         </div>
         {category && folders[category] && <FolderNav category={category} folderId={folder} />}
-        <div className="mt-10">
-          <ProjectGrid items={projectsIn(category, node)} />
-        </div>
+        {showGrid && (
+          <div className="mt-10">
+            <ProjectGrid items={items} />
+          </div>
+        )}
       </section>
     </Shell>
   )

@@ -7,7 +7,7 @@ import { CategoryFilter, ProjectGrid } from '@/components/site/ProjectFilter'
 import { SectionHeading, Shell } from '@/components/site/Shell'
 import type { Category } from '@/data'
 import { useLang } from '@/i18n'
-import { folderPath, folders, projectsIn } from '@/lib/folders'
+import { folderPath, folders, listedProjects } from '@/lib/folders'
 
 // How many project cards the home page shows before "View all".
 const HOME_PROJECT_LIMIT = 4
@@ -18,7 +18,7 @@ function ProjectsSection() {
   const [category, setCategory] = useState<Category | null>(null)
   const [folder, setFolder] = useState<string | null>(null)
   const node = category && folder ? (folderPath(category, folder)?.at(-1) ?? null) : null
-  const items = projectsIn(category, node).slice(0, HOME_PROJECT_LIMIT)
+  const { items, showGrid } = listedProjects(category, node)
   const viewAllHref = category ? `#/projects?category=${category}${folder ? `&folder=${folder}` : ''}` : '#/projects'
 
   return (
@@ -34,9 +34,11 @@ function ProjectsSection() {
         />
       </div>
       {category && folders[category] && <FolderNav category={category} folderId={folder} onSelect={setFolder} />}
-      <div className="mt-10">
-        <ProjectGrid items={items} />
-      </div>
+      {showGrid && (
+        <div className="mt-10">
+          <ProjectGrid items={items.slice(0, HOME_PROJECT_LIMIT)} />
+        </div>
+      )}
       <div className="mt-10 flex justify-center">
         <a
           href={viewAllHref}

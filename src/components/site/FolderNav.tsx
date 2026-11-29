@@ -6,6 +6,20 @@ import { useLang } from '@/i18n'
 import { categoryLabel } from '@/lib/category'
 import { folderPath, folders, projectsIn, type Folder } from '@/lib/folders'
 
+/** A drawn folder in the brand colours: tabbed back panel with a lighter front flap. */
+function FolderArt() {
+  return (
+    <svg
+      viewBox="0 0 120 96"
+      aria-hidden="true"
+      className="w-full max-w-44 transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none"
+    >
+      <path className="fill-brand" d="M4 16C4 10.5 8.5 6 14 6h26c3 0 5.800 1.300 7.700 3.600L54 17h52c5.500 0 10 4.500 10 10v53c0 5.500-4.500 10-10 10H14C8.500 90 4 85.500 4 80z" />
+      <path className="fill-brand-soft" d="M4 38c0-5.500 4.500-10 10-10h92c5.500 0 10 4.500 10 10v42c0 5.500-4.500 10-10 10H14C8.500 90 4 85.500 4 80z" />
+    </svg>
+  )
+}
+
 const hrefFor = (category: Category, folderId?: string) =>
   `#/projects?category=${category}${folderId ? `&folder=${folderId}` : ''}`
 
@@ -72,7 +86,24 @@ export function FolderNav({
         </div>
       )}
 
-      {children.length > 0 && (
+      {children.length > 0 && current?.childView === 'icons' && (
+        <ul className="grid grid-cols-3 gap-3 py-4 sm:gap-8">
+          {children.map(child => (
+            <li key={child.id}>
+              {go(
+                child.id,
+                'group flex w-full flex-col items-center gap-3 rounded-2xl p-2 text-center! outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                <>
+                  <FolderArt />
+                  <span className="text-sm font-bold uppercase transition-colors group-hover:text-brand sm:text-lg">{l(child.label)}</span>
+                </>,
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {children.length > 0 && current?.childView !== 'icons' && (
         <ul className="divide-y border-b">
           {children.map(child => {
             const count = projectsIn(category, child).length

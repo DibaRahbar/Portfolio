@@ -2,9 +2,20 @@ import { projects, type Category, type Project } from '@/data'
 import type { Localized } from '@/i18n'
 
 /** A folder inside a category. A project is filed in any folder, at any level, via `Project.folder`. */
-export type Folder = { id: string; label: Localized; children?: Folder[] }
+export type Folder = {
+  id: string
+  label: Localized
+  children?: Folder[]
+  /** How this folder's children are shown: folder icons, three in a row, instead of the default list. */
+  childView?: 'icons'
+}
 
-const folder = (id: string, en: string, fa: string, children?: Folder[]): Folder => ({ id, label: { en, fa }, children })
+const folder = (id: string, en: string, fa: string, children?: Folder[], childView?: Folder['childView']): Folder => ({
+  id,
+  label: { en, fa },
+  children,
+  childView,
+})
 
 /** Folder tree per category. Categories not listed here have no folders. Folder ids are unique across the whole tree. */
 export const folders: Partial<Record<Category, Folder[]>> = {
@@ -22,7 +33,7 @@ export const folders: Partial<Record<Category, Folder[]>> = {
         folder('jewelry-1', 'Folder 1', 'پوشه ۱'),
         folder('jewelry-2', 'Folder 2', 'پوشه ۲'),
         folder('jewelry-3', 'Folder 3', 'پوشه ۳'),
-      ]),
+      ], 'icons'),
       folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
       folder('fragrance', 'Fragrance', 'عطر'),
       folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
@@ -55,4 +66,16 @@ export function projectsIn(category: Category | null, node?: Folder | null): Pro
   if (!node) return inCategory
   const ids = idsIn(node)
   return inCategory.filter(p => p.folder !== undefined && ids.includes(p.folder))
+}
+
+/**
+ * Project cards to list under the folder browser. A level that still has subfolders lists only the
+ * projects filed directly in it, so a card is not repeated above the folder it lives in.
+ * `showGrid` is false when such a level has none, leaving just the folders.
+ */
+export function listedProjects(category: Category | null, node?: Folder | null): { items: Project[]; showGrid: boolean } {
+  const subfolders = node ? node.children : category ? folders[category] : undefined
+  if (!subfolders?.length) return { items: projectsIn(category, node), showGrid: true }
+  const items = projectsIn(category, node).filter(p => p.folder === node?.id)
+  return { items, showGrid: items.length > 0 }
 }
