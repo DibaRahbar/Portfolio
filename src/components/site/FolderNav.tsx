@@ -46,6 +46,16 @@ export function FolderNav({
       </a>
     )
 
+  /** A tile either goes straight to its project or steps into the folder. */
+  const open = (target: Folder, className: string, content: ReactNode) =>
+    target.opens ? (
+      <a href={`#/projects/${target.opens}`} className={className}>
+        {content}
+      </a>
+    ) : (
+      go(target.id, className, content)
+    )
+
   return (
     <motion.div
       key={`${category}/${folderId ?? ''}`}
@@ -75,8 +85,8 @@ export function FolderNav({
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {children.map(child => (
             <li key={child.id}>
-              {go(
-                child.id,
+              {open(
+                child,
                 'group flex h-full w-full items-center gap-3 rounded-2xl border bg-background/80 p-4 backdrop-blur outline-none transition-colors hover:border-brand focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand',
                 <>
                   <span className="grid size-10 shrink-0 place-items-center rounded-full border text-brand transition-colors group-hover:border-brand group-hover:bg-primary group-hover:text-primary-foreground">
