@@ -17,28 +17,26 @@ const folder = (id: string, en: string, fa: string, children?: Folder[]): Folder
 /** Folder tree per category. Categories not listed here have no folders. Folder ids are unique across the whole tree. */
 export const folders: Partial<Record<Category, Folder[]>> = {
   social: [
+    folder('creative-campaigns', 'Creative Campaigns', 'کمپین‌های خلاق', [
+      {
+        ...folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس', [
+          { ...folder('jewelry-1', 'EMERALD & GOLD', 'زمرد و طلا'), opens: 'emerald-gold-campaign' },
+        ]),
+        childView: 'cards',
+      },
+      folder('beauty-skincare', 'Beauty & Skincare', 'زیبایی و مراقبت پوست'),
+      folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
+      folder('fragrance', 'Fragrance', 'عطر'),
+      folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
+      folder('home-lifestyle', 'Home & Lifestyle', 'خانه و سبک زندگی'),
+      folder('product-advertising', 'Product Advertising', 'تبلیغات محصول'),
+    ]),
     folder('social-media', 'Social Media', 'شبکه‌های اجتماعی', [
       folder('post-carousel', 'Post & Carousel Design', 'طراحی پست و کاروسل'),
       folder('story-highlight', 'Story & Highlight Design', 'طراحی استوری و هایلایت'),
       folder('instagram-feed', 'Instagram Feed Design', 'طراحی فید اینستاگرام'),
       folder('content-strategy', 'Content Strategy & Planning', 'استراتژی و برنامه‌ریزی محتوا'),
       folder('content-creation', 'Content Creation', 'تولید محتوا'),
-    ]),
-    folder('creative-campaigns', 'Creative Campaigns', 'کمپین‌های خلاق', [
-      folder('beauty-skincare', 'Beauty & Skincare', 'زیبایی و مراقبت پوست'),
-      {
-        ...folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس', [
-          { ...folder('jewelry-1', 'EMERALD & GOLD', 'زمرد و طلا'), opens: 'emerald-gold-campaign' },
-          folder('jewelry-2', 'Folder 2', 'پوشه ۲'),
-          folder('jewelry-3', 'Folder 3', 'پوشه ۳'),
-        ]),
-        childView: 'cards',
-      },
-      folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
-      folder('fragrance', 'Fragrance', 'عطر'),
-      folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
-      folder('home-lifestyle', 'Home & Lifestyle', 'خانه و سبک زندگی'),
-      folder('product-advertising', 'Product Advertising', 'تبلیغات محصول'),
     ]),
   ],
 }
