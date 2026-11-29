@@ -125,6 +125,39 @@ function Story({ project }: { project: Project }) {
   )
 }
 
+/** A project's own titled text sections, followed by its tags when they have a heading. */
+function Sections({ project }: { project: Project }) {
+  const { l } = useLang()
+  if (!project.sections?.length) return null
+  return (
+    <section className="mt-16 space-y-12 sm:mt-24 sm:space-y-16">
+      {project.sections.map((section, i) => (
+        <NumberedSection key={section.title.en} index={i + 1} title={l(section.title)}>
+          <StoryText>{l(section.body)}</StoryText>
+        </NumberedSection>
+      ))}
+      {project.tagsHeading && (
+        <NumberedSection index={project.sections.length + 1} title={l(project.tagsHeading)}>
+          <Tags project={project} />
+        </NumberedSection>
+      )}
+    </section>
+  )
+}
+
+function Tags({ project, className = '' }: { project: Project; className?: string }) {
+  const { l } = useLang()
+  return (
+    <div className={`flex flex-wrap content-start gap-2 ${className}`}>
+      {project.tags.map(tag => (
+        <Badge key={tag.en} variant="secondary" className="h-7 px-3 text-[13px]">
+          {l(tag)}
+        </Badge>
+      ))}
+    </div>
+  )
+}
+
 function Gallery({ project }: { project: Project }) {
   const { t } = useLang()
   return (
@@ -169,13 +202,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           </p>
           <h1 className="mt-4 text-4xl leading-[1.08] font-bold tracking-[-0.03em] sm:text-7xl sm:leading-[1.05] rtl:leading-[1.3]">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">{l(project.description)}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map(tag => (
-              <Badge key={tag.en} variant="secondary" className="h-7 px-3 text-[13px]">
-                {l(tag)}
-              </Badge>
-            ))}
-          </div>
+          {!project.tagsHeading && <Tags project={project} className="mt-6" />}
         </div>
         <MetaCard project={project} />
       </Reveal>
@@ -197,6 +224,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
         <>
           {project.category === 'uiux' && !project.hideVideo && <VideoSection project={project} />}
           {!project.hideStory && <Story project={project} />}
+          <Sections project={project} />
           {project.category !== 'uiux' && <Gallery project={project} />}
         </>
       )}

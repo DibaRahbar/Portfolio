@@ -108,6 +108,10 @@ export type Project = {
   /** UI/UX projects: when true, the case-study section (Overview, etc.) is not shown at all. */
   hideStory?: boolean
   results?: Result[]
+  /** Social projects: titled text sections shown above the gallery, in this order. */
+  sections?: { title: Localized; body: Localized }[]
+  /** When set, the tags are shown after the sections under this heading instead of under the description. */
+  tagsHeading?: Localized
   /** Brand projects: palette, logos, fonts, illustrations, stickers. */
   identity?: BrandIdentity
   /** Brand projects: real case-study copy. When present, replaces generic placeholders. */
@@ -617,15 +621,36 @@ const allProjects: Project[] = [
     slug: 'emerald-gold-campaign',
     category: 'social',
     folder: 'jewelry-1',
-    title: { en: 'Emerald & Gold Campaign', fa: 'کمپین زمرد و طلا' },
+    title: { en: 'EMERALD & GOLD', fa: 'زمرد و طلا' },
     description: {
-      en: 'A jewelry campaign: gold and emerald pieces styled with a classic green car in the mountains.',
-      fa: 'کمپین جواهر: قطعات طلا و زمرد در کنار یک خودروی کلاسیک سبز در دل کوهستان.',
+      en: 'SPECULATIVE · A QUIET MOUNTAIN DRIVE POURED INTO A JEWELRY CAMPAIGN.',
+      fa: 'پروژه‌ی فرضی · یک رانندگی آرام کوهستانی در قالب یک کمپین جواهر.',
     },
-    tags: [tag.campaign],
-    role: { en: 'Social media designer', fa: 'طراح شبکه‌های اجتماعی' },
+    sections: [
+      {
+        title: { en: 'HOW IT WAS MADE', fa: 'چطور ساخته شد' },
+        body: {
+          en: 'Created with Higgsfield and ChatGPT, and art-directed around one palette, from the car\'s lacquer to the stones. One soft overcast light runs across close crops and mountain portraits.',
+          fa: 'ساخته‌شده با Higgsfield و ChatGPT، با کارگردانی هنری بر پایه‌ی یک پالت رنگ، از رنگ بدنه‌ی خودرو تا سنگ‌ها. یک نور نرم و ابری در همه‌ی نماهای نزدیک و پرتره‌های کوهستانی جریان دارد.',
+        },
+      },
+      {
+        title: { en: 'DESCRIPTION', fa: 'توضیحات' },
+        body: {
+          en: 'A FICTIONAL AI JEWELRY CAMPAIGN SET BETWEEN THE DRIVER\'S SEAT AND THE OPEN ROAD. EMERALD STONES, GOLD PIECES, A BLACK BLAZER AND A VINTAGE GREEN CAR SHAPE A CALM, CONFIDENT WORLD. INDEPENDENT PROJECT, NOT AFFILIATED WITH ANY BRAND.',
+          fa: 'یک کمپین جواهر فرضی ساخته‌شده با هوش مصنوعی، میان صندلی راننده و جاده‌ی باز. سنگ‌های زمرد، قطعات طلا، کت مشکی و یک خودروی سبز کلاسیک، دنیایی آرام و بااعتمادبه‌نفس می‌سازند. پروژه‌ی مستقل، بدون وابستگی به هیچ برندی.',
+        },
+      },
+    ],
+    tags: [
+      { en: 'CREATIVE DIRECTION', fa: 'کارگردانی خلاق' },
+      { en: 'AI ART DIRECTION', fa: 'کارگردانی هنری با هوش مصنوعی' },
+      { en: 'AI VISUALS', fa: 'تصاویر هوش مصنوعی' },
+    ],
+    tagsHeading: { en: 'SERVICES', fa: 'خدمات' },
+    role: { en: 'Creative Director & AI Art Director', fa: 'کارگردان خلاق و کارگردان هنری هوش مصنوعی' },
     coverImage: 'Image/jewelry/64.jpg',
-    resultImages: [1, 2, 3, 4, 5, 6, 11, 14, 22, 26, 27, 29, 41, 43, 45, 61, 64, 65, 66, 68].map(i => `Image/jewelry/${i}.jpg`),
+    resultImages: [1, 2, 3, 4, 5, 6, 11, 29, 27, 26, 22, 14, 41, 43, 45, 61, 64, 65, 66, 68].map(i => `Image/jewelry/${i}.jpg`),
     hideStory: true,
   },
 ]
