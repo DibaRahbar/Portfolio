@@ -598,7 +598,6 @@ const allProjects: Project[] = [
   {
     slug: 'bloom-cafe',
     category: 'social',
-    folder: 'social-media',
     title: { en: 'Mars Agency on Instagram', fa: 'اینستاگرام مارس آژانس' },
     client: { en: 'Mars Agency', fa: 'مارس آژانس' },
     year: 2026,
@@ -616,7 +615,6 @@ const allProjects: Project[] = [
   {
     slug: 'emerald-gold-campaign',
     category: 'social',
-    folder: 'jewelry-1',
     title: { en: 'Emerald & Gold Campaign', fa: 'کمپین زمرد و طلا' },
     description: {
       en: 'A jewelry campaign: gold and emerald pieces styled with a classic green car in the mountains.',
