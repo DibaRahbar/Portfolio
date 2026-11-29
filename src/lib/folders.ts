@@ -4,8 +4,33 @@ import type { Localized } from '@/i18n'
 /** A folder inside a category. A project is filed in any folder, at any level, via `Project.folder`. */
 export type Folder = { id: string; label: Localized; children?: Folder[] }
 
-/** Folder tree per category. Categories not listed here (currently all of them) have no folders. Folder ids are unique across the whole tree. */
-export const folders: Partial<Record<Category, Folder[]>> = {}
+const folder = (id: string, en: string, fa: string, children?: Folder[]): Folder => ({ id, label: { en, fa }, children })
+
+/** Folder tree per category. Categories not listed here have no folders. Folder ids are unique across the whole tree. */
+export const folders: Partial<Record<Category, Folder[]>> = {
+  social: [
+    folder('social-media', 'Social Media', 'شبکه‌های اجتماعی', [
+      folder('post-carousel', 'Post & Carousel Design', 'طراحی پست و کاروسل'),
+      folder('story-highlight', 'Story & Highlight Design', 'طراحی استوری و هایلایت'),
+      folder('instagram-feed', 'Instagram Feed Design', 'طراحی فید اینستاگرام'),
+      folder('content-strategy', 'Content Strategy & Planning', 'استراتژی و برنامه‌ریزی محتوا'),
+      folder('content-creation', 'Content Creation', 'تولید محتوا'),
+    ]),
+    folder('creative-campaigns', 'Creative Campaigns', 'کمپین‌های خلاق', [
+      folder('beauty-skincare', 'Beauty & Skincare', 'زیبایی و مراقبت پوست'),
+      folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس', [
+        folder('jewelry-1', 'Folder 1', 'پوشه ۱'),
+        folder('jewelry-2', 'Folder 2', 'پوشه ۲'),
+        folder('jewelry-3', 'Folder 3', 'پوشه ۳'),
+      ]),
+      folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
+      folder('fragrance', 'Fragrance', 'عطر'),
+      folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
+      folder('home-lifestyle', 'Home & Lifestyle', 'خانه و سبک زندگی'),
+      folder('product-advertising', 'Product Advertising', 'تبلیغات محصول'),
+    ]),
+  ],
+}
 
 /** Folders from the category's top level down to `id` (inclusive), or null when the id is not in that category. */
 export function folderPath(category: Category, id: string): Folder[] | null {
