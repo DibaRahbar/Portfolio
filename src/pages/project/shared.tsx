@@ -105,6 +105,12 @@ export const pair10: Shot[] = Array.from({ length: 10 }, () => half)
 /** 8 vertical images, two side by side per row: 4 rows of 2. */
 export const vertical8: Shot[] = Array.from({ length: 8 }, () => tall2)
 
+/** Portrait photo (3:4) filling one grid cell. Used for social projects with real images, in `photoColumns`. */
+export const portrait: Shot = { w: 600, h: 800, span: '' }
+
+/** Five photos per row, two on phones. */
+export const photoColumns = 'grid-cols-2 sm:grid-cols-5'
+
 export const layouts = { mixed11, v5h4, horizontal11, pair10, vertical8 }
 
 const designMix: Shot[] = [
@@ -123,14 +129,14 @@ export const galleries: Record<Exclude<Project['category'], 'uiux'>, Shot[]> = {
 }
 
 /** Grid of placeholder images laid out from a list of shots, or real images when the project has `resultImages`. */
-export function GalleryGrid({ project, shots }: { project: Project; shots: Shot[] }) {
+export function GalleryGrid({ project, shots, columns = 'grid-cols-6' }: { project: Project; shots: Shot[]; columns?: string }) {
   const { t, l, n } = useLang()
   const { isDark } = useThemeMode()
   const title = l(project.title)
   const images = project.resultImages
   const rows = images ? shots.slice(0, images.length) : shots
   return (
-    <div className="grid grid-cols-6 gap-4">
+    <div className={`grid gap-4 ${columns}`}>
       {rows.map((shot, i) => {
         const label = `${t('image')} ${n(i + 1)}`
         return (
@@ -138,6 +144,7 @@ export function GalleryGrid({ project, shots }: { project: Project; shots: Shot[
             <img
               src={images ? assetSrc(images[i]) : placeholderImage(label, shot.w, shot.h, isDark)}
               alt={`${title} — ${label}`}
+              loading="lazy"
               style={{ aspectRatio: `${shot.w} / ${shot.h}`, objectPosition: project.resultImageFocus?.[i] ?? 'center' }}
               className="w-full rounded-2xl object-cover"
             />

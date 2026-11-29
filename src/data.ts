@@ -613,6 +613,21 @@ const allProjects: Project[] = [
     role: { en: 'Social media designer', fa: 'طراح شبکه‌های اجتماعی' },
     hideStory: true,
   },
+  {
+    slug: 'emerald-gold-campaign',
+    category: 'social',
+    folder: 'jewelry-1',
+    title: { en: 'Emerald & Gold Campaign', fa: 'کمپین زمرد و طلا' },
+    description: {
+      en: 'A jewelry campaign: gold and emerald pieces styled with a classic green car in the mountains.',
+      fa: 'کمپین جواهر: قطعات طلا و زمرد در کنار یک خودروی کلاسیک سبز در دل کوهستان.',
+    },
+    tags: [tag.campaign],
+    role: { en: 'Social media designer', fa: 'طراح شبکه‌های اجتماعی' },
+    coverImage: 'Image/jewelry/64.jpg',
+    resultImages: [1, 2, 3, 4, 5, 6, 11, 14, 22, 26, 27, 29, 41, 43, 45, 61, 64, 65, 66, 68].map(i => `Image/jewelry/${i}.jpg`),
+    hideStory: true,
+  },
 ]
 
 /** Projects grouped in category order (UI/UX, Brand Identity, Social Media). */

@@ -10,7 +10,7 @@ import { useLang, type MessageKey } from '@/i18n'
 import { categoryLabel } from '@/lib/category'
 import { placeholderImage } from '@/lib/placeholder'
 import { BrandStory } from '@/pages/project/BrandStory'
-import { GalleryGrid, NumberedSection, StoryText, assetSrc, galleries, mono } from '@/pages/project/shared'
+import { GalleryGrid, NumberedSection, StoryText, assetSrc, galleries, mono, photoColumns, portrait } from '@/pages/project/shared'
 import { CaseStudyRow, VideoSection, WebsiteLink } from '@/pages/project/UiuxExtras'
 import { useThemeMode } from '@/theme-mode'
 import { ProjectsPage } from '@/pages/ProjectsPage'
@@ -131,7 +131,11 @@ function Gallery({ project }: { project: Project }) {
     <section className="mt-16 sm:mt-24">
       <h2 className={`${mono} text-brand-soft`}>{t('gallery')}</h2>
       <div className="mt-4">
-        <GalleryGrid project={project} shots={galleries.social} />
+        <GalleryGrid
+          project={project}
+          shots={project.resultImages?.map(() => portrait) ?? galleries.social}
+          columns={project.resultImages ? photoColumns : undefined}
+        />
       </div>
     </section>
   )
@@ -176,7 +180,8 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
         <MetaCard project={project} />
       </Reveal>
 
-      {project.category === 'social' && (
+      {/* A real photo gallery speaks for itself; a wide crop of a portrait cover would not. */}
+      {project.category === 'social' && !project.resultImages && (
         <HeroImage
           src={project.coverImage ? assetSrc(project.coverImage) : placeholderImage(`${title} ${t('hero')}`, 1264, 600, isDark)}
           alt={`${title} ${t('hero')}`}

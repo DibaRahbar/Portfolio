@@ -18,7 +18,11 @@ export const folders: Partial<Record<Category, Folder[]>> = {
     ]),
     folder('creative-campaigns', 'Creative Campaigns', 'کمپین‌های خلاق', [
       folder('beauty-skincare', 'Beauty & Skincare', 'زیبایی و مراقبت پوست'),
-      folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس'),
+      folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس', [
+        folder('jewelry-1', 'Folder 1', 'پوشه ۱'),
+        folder('jewelry-2', 'Folder 2', 'پوشه ۲'),
+        folder('jewelry-3', 'Folder 3', 'پوشه ۳'),
+      ]),
       folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
       folder('fragrance', 'Fragrance', 'عطر'),
       folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
