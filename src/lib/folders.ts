@@ -2,20 +2,9 @@ import { projects, type Category, type Project } from '@/data'
 import type { Localized } from '@/i18n'
 
 /** A folder inside a category. A project is filed in any folder, at any level, via `Project.folder`. */
-export type Folder = {
-  id: string
-  label: Localized
-  children?: Folder[]
-  /** How this folder's children are shown: folder icons, three in a row, instead of the default list. */
-  childView?: 'icons'
-}
+export type Folder = { id: string; label: Localized; children?: Folder[] }
 
-const folder = (id: string, en: string, fa: string, children?: Folder[], childView?: Folder['childView']): Folder => ({
-  id,
-  label: { en, fa },
-  children,
-  childView,
-})
+const folder = (id: string, en: string, fa: string, children?: Folder[]): Folder => ({ id, label: { en, fa }, children })
 
 /** Folder tree per category. Categories not listed here have no folders. Folder ids are unique across the whole tree. */
 export const folders: Partial<Record<Category, Folder[]>> = {
@@ -33,7 +22,7 @@ export const folders: Partial<Record<Category, Folder[]>> = {
         folder('jewelry-1', 'Folder 1', 'پوشه ۱'),
         folder('jewelry-2', 'Folder 2', 'پوشه ۲'),
         folder('jewelry-3', 'Folder 3', 'پوشه ۳'),
-      ], 'icons'),
+      ]),
       folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
       folder('fragrance', 'Fragrance', 'عطر'),
       folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
