@@ -110,7 +110,7 @@ export type Project = {
   results?: Result[]
   /** Social projects: titled text sections shown above the gallery, in this order. */
   sections?: { title: Localized; body: Localized }[]
-  /** When set, the tags are shown after the sections under this heading instead of under the description. */
+  /** When set, the tags are listed in the info card under Role with this label instead of under the description. */
   tagsHeading?: Localized
   /** Brand projects: palette, logos, fonts, illustrations, stickers. */
   identity?: BrandIdentity

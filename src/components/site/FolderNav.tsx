@@ -1,10 +1,22 @@
 import { ArrowLeft, Folder as FolderIcon } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
-import type { Category } from '@/data'
+import { ProjectCard } from '@/components/site/ProjectCard'
+import { projects, type Category, type Project } from '@/data'
 import { useLang } from '@/i18n'
 import { categoryLabel } from '@/lib/category'
 import { folderPath, folders, projectsIn, type Folder } from '@/lib/folders'
+
+/** Stand-in card for a folder that has no project yet. */
+const emptyCard = (category: Category, folder: Folder): Project => ({
+  slug: folder.id,
+  category,
+  title: folder.label,
+  description: { en: 'A new campaign is on its way.', fa: 'کمپین تازه‌ای در راه است.' },
+  coverLabel: { en: 'Coming soon', fa: 'به‌زودی' },
+  tags: [{ en: 'Campaign', fa: 'کمپین' }],
+  role: { en: '', fa: '' },
+})
 
 const hrefFor = (category: Category, folderId?: string) =>
   `#/projects?category=${category}${folderId ? `&folder=${folderId}` : ''}`
@@ -81,7 +93,24 @@ export function FolderNav({
         </div>
       )}
 
-      {children.length > 0 && (
+      {children.length > 0 && current?.childView === 'cards' && (
+        <ul className="grid grid-cols-1 gap-6 pt-5 md:grid-cols-2">
+          {children.map(child => {
+            const project = projects.find(p => p.slug === child.opens)
+            return (
+              <li key={child.id}>
+                {project ? (
+                  <ProjectCard project={project} />
+                ) : (
+                  <ProjectCard project={emptyCard(category, child)} href={hrefFor(category, child.id)} />
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+
+      {children.length > 0 && current?.childView !== 'cards' && (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {children.map(child => (
             <li key={child.id}>

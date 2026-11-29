@@ -8,7 +8,8 @@ import { assetSrc } from '@/pages/project/shared'
 import { colors, darkColors, placeholderColors } from '@/theme'
 import { useThemeMode } from '@/theme-mode'
 
-export function ProjectCard({ project }: { project: Project }) {
+/** `href` replaces the link to the project's own page (used by folder cards that have no project yet). */
+export function ProjectCard({ project, href }: { project: Project; href?: string }) {
   const { t, l, n } = useLang()
   const { isDark } = useThemeMode()
   const title = l(project.title)
@@ -18,7 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <a
-      href={`#/projects/${project.slug}`}
+      href={href ?? `#/projects/${project.slug}`}
       className="group block h-full rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
       <SpotlightCard

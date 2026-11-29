@@ -41,6 +41,7 @@ function MetaCard({ project }: { project: Project }) {
     project.client && [t('client'), l(project.client)],
     project.year !== undefined && [t('year'), n(project.year)],
     [t('role'), l(project.role)],
+    project.tagsHeading && [l(project.tagsHeading), project.tags.map(tag => l(tag)).join('\n')],
     project.appTool && [t('app'), l(project.appTool)],
   ].filter(keep)
   const lower = [
@@ -50,7 +51,7 @@ function MetaCard({ project }: { project: Project }) {
   const row = ([label, value]: string[], first: boolean) => (
     <div key={label} className={`flex items-baseline justify-between gap-6 py-3 ${first ? 'pt-0' : 'border-t'}`}>
       <dt className={`${mono} text-muted-foreground`}>{label}</dt>
-      <dd className="text-end text-sm font-medium">{value}</dd>
+      <dd className="text-end text-sm leading-6 font-medium whitespace-pre-line">{value}</dd>
     </div>
   )
   return (
@@ -125,7 +126,7 @@ function Story({ project }: { project: Project }) {
   )
 }
 
-/** A project's own titled text sections, followed by its tags when they have a heading. */
+/** A project's own titled text sections. */
 function Sections({ project }: { project: Project }) {
   const { l } = useLang()
   if (!project.sections?.length) return null
@@ -136,25 +137,7 @@ function Sections({ project }: { project: Project }) {
           <StoryText>{l(section.body)}</StoryText>
         </NumberedSection>
       ))}
-      {project.tagsHeading && (
-        <NumberedSection index={project.sections.length + 1} title={l(project.tagsHeading)}>
-          <Tags project={project} />
-        </NumberedSection>
-      )}
     </section>
-  )
-}
-
-function Tags({ project, className = '' }: { project: Project; className?: string }) {
-  const { l } = useLang()
-  return (
-    <div className={`flex flex-wrap content-start gap-2 ${className}`}>
-      {project.tags.map(tag => (
-        <Badge key={tag.en} variant="secondary" className="h-7 px-3 text-[13px]">
-          {l(tag)}
-        </Badge>
-      ))}
-    </div>
   )
 }
 
@@ -202,7 +185,15 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           </p>
           <h1 className="mt-4 text-4xl leading-[1.08] font-bold tracking-[-0.03em] sm:text-7xl sm:leading-[1.05] rtl:leading-[1.3]">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">{l(project.description)}</p>
-          {!project.tagsHeading && <Tags project={project} className="mt-6" />}
+          {!project.tagsHeading && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.tags.map(tag => (
+                <Badge key={tag.en} variant="secondary" className="h-7 px-3 text-[13px]">
+                  {l(tag)}
+                </Badge>
+              ))}
+            </div>
+          )}
         </div>
         <MetaCard project={project} />
       </Reveal>

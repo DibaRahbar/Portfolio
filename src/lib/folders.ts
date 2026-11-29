@@ -8,6 +8,8 @@ export type Folder = {
   children?: Folder[]
   /** Slug of a project this folder opens directly, skipping the folder page. */
   opens?: string
+  /** How this folder's children are shown: cards the same size as the project grid, instead of folder tiles. */
+  childView?: 'cards'
 }
 
 const folder = (id: string, en: string, fa: string, children?: Folder[]): Folder => ({ id, label: { en, fa }, children })
@@ -24,11 +26,14 @@ export const folders: Partial<Record<Category, Folder[]>> = {
     ]),
     folder('creative-campaigns', 'Creative Campaigns', 'کمپین‌های خلاق', [
       folder('beauty-skincare', 'Beauty & Skincare', 'زیبایی و مراقبت پوست'),
-      folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس', [
-        { ...folder('jewelry-1', 'EMERALD & GOLD', 'زمرد و طلا'), opens: 'emerald-gold-campaign' },
-        folder('jewelry-2', 'Folder 2', 'پوشه ۲'),
-        folder('jewelry-3', 'Folder 3', 'پوشه ۳'),
-      ]),
+      {
+        ...folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس', [
+          { ...folder('jewelry-1', 'EMERALD & GOLD', 'زمرد و طلا'), opens: 'emerald-gold-campaign' },
+          folder('jewelry-2', 'Folder 2', 'پوشه ۲'),
+          folder('jewelry-3', 'Folder 3', 'پوشه ۳'),
+        ]),
+        childView: 'cards',
+      },
       folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
       folder('fragrance', 'Fragrance', 'عطر'),
       folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
