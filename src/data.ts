@@ -620,8 +620,8 @@ const allProjects: Project[] = [
   {
     slug: 'emerald-gold-campaign',
     category: 'social',
-    folder: 'jewelry-1',
-    title: { en: 'EMERALD & GOLD', fa: 'زمرد و طلا' },
+    folder: 'creative-campaigns',
+    title: { en: 'Jewelry & Luxury', fa: 'جواهر و لوکس' },
     description: {
       en: 'Speculative · A quiet mountain drive poured into a jewelry campaign.',
       fa: 'پروژه‌ی فرضی · یک رانندگی آرام کوهستانی در قالب یک کمپین جواهر.',

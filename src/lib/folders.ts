@@ -2,35 +2,14 @@ import { projects, type Category, type Project } from '@/data'
 import type { Localized } from '@/i18n'
 
 /** A folder inside a category. A project is filed in any folder, at any level, via `Project.folder`. */
-export type Folder = {
-  id: string
-  label: Localized
-  children?: Folder[]
-  /** Slug of a project this folder opens directly, skipping the folder page. */
-  opens?: string
-  /** How this folder's children are shown: cards the same size as the project grid, instead of folder tiles. */
-  childView?: 'cards'
-}
+export type Folder = { id: string; label: Localized; children?: Folder[] }
 
 const folder = (id: string, en: string, fa: string, children?: Folder[]): Folder => ({ id, label: { en, fa }, children })
 
 /** Folder tree per category. Categories not listed here have no folders. Folder ids are unique across the whole tree. */
 export const folders: Partial<Record<Category, Folder[]>> = {
   social: [
-    folder('creative-campaigns', 'Creative Campaigns', 'کمپین‌های خلاق', [
-      {
-        ...folder('jewelry-luxury', 'Jewelry & Luxury', 'جواهر و لوکس', [
-          { ...folder('jewelry-1', 'EMERALD & GOLD', 'زمرد و طلا'), opens: 'emerald-gold-campaign' },
-        ]),
-        childView: 'cards',
-      },
-      folder('beauty-skincare', 'Beauty & Skincare', 'زیبایی و مراقبت پوست'),
-      folder('fashion-apparel', 'Fashion & Apparel', 'مد و پوشاک'),
-      folder('fragrance', 'Fragrance', 'عطر'),
-      folder('food-beverage', 'Food & Beverage', 'غذا و نوشیدنی'),
-      folder('home-lifestyle', 'Home & Lifestyle', 'خانه و سبک زندگی'),
-      folder('product-advertising', 'Product Advertising', 'تبلیغات محصول'),
-    ]),
+    folder('creative-campaigns', 'Creative Campaigns', 'کمپین‌های خلاق'),
     folder('social-media', 'Social Media', 'شبکه‌های اجتماعی', [
       folder('post-carousel', 'Post & Carousel Design', 'طراحی پست و کاروسل'),
       folder('story-highlight', 'Story & Highlight Design', 'طراحی استوری و هایلایت'),
