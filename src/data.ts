@@ -503,11 +503,11 @@ const allProjects: Project[] = [
   {
     slug: 'mars-agency-uiux',
     category: 'uiux',
-    title: { en: 'Mars Agency', fa: 'مارس آژانس' },
-    client: { en: 'Mars Agency', fa: 'مارس آژانس' },
+    title: { en: 'Studio Ravand', fa: 'استودیو روند' },
+    client: { en: 'Studio Ravand', fa: 'استودیو روند' },
     description: {
-      en: 'UI/UX design for Mars Agency — coming soon.',
-      fa: 'طراحی UI/UX برای مارس آژانس — به‌زودی.',
+      en: 'UI/UX design for Studio Ravand — coming soon.',
+      fa: 'طراحی UI/UX برای استودیو روند — به‌زودی.',
     },
     coverLabel: { en: 'Coming soon', fa: 'به‌زودی' },
     tags: [tag.uiDesign, tag.uxDesign],
