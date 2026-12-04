@@ -43,7 +43,11 @@ export function ProjectCard({ project }: { project: Project }) {
             </div>
           ) : (
             <img
-              src={project.coverImage ? assetSrc(project.coverImage) : placeholderImage(`${title} ${t('cover')}`, undefined, undefined, isDark)}
+              src={
+                project.coverImage
+                  ? assetSrc(project.cardImage ?? project.coverImage)
+                  : placeholderImage(`${title} ${t('cover')}`, undefined, undefined, isDark)
+              }
               alt={`${title} ${t('cover')}`}
               style={{
                 ...(project.coverFocus ? { objectPosition: project.coverFocus } : {}),

@@ -93,6 +93,10 @@ export type Project = {
   description: Localized
   /** Real cover image path inside public/ (e.g. 'Image/3.jpg'). When present, used instead of the placeholder on the project card and (for brand/social) the detail-page hero. */
   coverImage?: string
+  /** A different picture for the project card only (e.g. a wider version of the cover). */
+  cardImage?: string
+  /** UI/UX detail page: show the cover picture smaller and centred instead of full width. */
+  heroSmall?: boolean
   /** Text shown on the project-card cover instead of a picture (e.g. "Coming soon"), used when there is no coverImage. */
   coverLabel?: Localized
   /** CSS object-position for the cover on the project card (e.g. 'top' keeps the top of the image visible). Defaults to 'center'. */
@@ -473,6 +477,25 @@ const allProjects: Project[] = [
     },
   },
   {
+    slug: 'mars-agency-uiux',
+    category: 'uiux',
+    title: { en: 'Studio Ravand', fa: 'استودیو روند' },
+    client: { en: 'Studio Ravand', fa: 'استودیو روند' },
+    description: {
+      en: 'Website design for Studio Ravand, a creative studio and digital agency in Tabriz, presenting its services and selected work.',
+      fa: 'طراحی وب‌سایت استودیو روند، استودیوی خلاق و آژانس دیجیتال در تبریز، برای معرفی خدمات و کارهای منتخب.',
+    },
+    coverImage: 'Image/studio-ravand-cover.webp',
+    cardImage: 'Image/studio-ravand-cover-wide.webp',
+    heroSmall: true,
+    url: 'https://dibarahbar.github.io/studio.ravand/',
+    tags: [tag.uiDesign, tag.uxDesign],
+    role: { en: 'UI/UX designer', fa: 'طراح UI/UX' },
+    appTool: { en: 'Claude · Figma', fa: 'Claude · فیگما' },
+    hideStory: true,
+    hideVideo: true,
+  },
+  {
     slug: 'sanjaq',
     category: 'uiux',
     title: { en: 'Sanjaq', fa: 'سنجاق' },
@@ -499,22 +522,6 @@ const allProjects: Project[] = [
     ],
     hideStory: true,
     hideVideo: true,
-  },
-  {
-    slug: 'mars-agency-uiux',
-    category: 'uiux',
-    title: { en: 'Studio Ravand', fa: 'استودیو روند' },
-    client: { en: 'Studio Ravand', fa: 'استودیو روند' },
-    description: {
-      en: 'UI/UX design for Studio Ravand — coming soon.',
-      fa: 'طراحی UI/UX برای استودیو روند — به‌زودی.',
-    },
-    coverLabel: { en: 'Coming soon', fa: 'به‌زودی' },
-    tags: [tag.uiDesign, tag.uxDesign],
-    role: { en: 'UI/UX designer', fa: 'طراح UI/UX' },
-    appTool: { en: 'Figma', fa: 'فیگما' },
-    deliverables: { en: 'Soon', fa: 'به‌زودی' },
-    hideStory: true,
   },
   {
     slug: 'academic-hu',
@@ -652,6 +659,19 @@ const allProjects: Project[] = [
     coverImage: 'Image/jewelry/1.jpg',
     coverFocus: '50% 23%',
     resultImages: [1, 2, 3, 4, 5, 6, 11, 29, 27, 26, 22, 14, 41, 43, 45, 61, 64, 65, 66, 68].map(i => `Image/jewelry/${i}.jpg`),
+    hideStory: true,
+  },
+  // Waiting for its content: name, text and photos.
+  {
+    slug: 'new-campaign',
+    category: 'social',
+    folder: 'creative-campaigns',
+    title: { en: 'New Campaign', fa: 'کمپین جدید' },
+    description: { en: 'Coming soon.', fa: 'به‌زودی.' },
+    coverLabel: { en: 'Coming soon', fa: 'به‌زودی' },
+    tags: [tag.campaign],
+    role: { en: 'Creative Director & AI Art Director', fa: 'کارگردان خلاق و کارگردان هنری هوش مصنوعی' },
+    resultImages: [],
     hideStory: true,
   },
 ]
