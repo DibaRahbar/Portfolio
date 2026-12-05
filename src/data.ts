@@ -523,6 +523,19 @@ const allProjects: Project[] = [
     hideStory: true,
     hideVideo: true,
   },
+  // Waiting for its content: text, cover and link.
+  {
+    slug: 'mars-agency-site',
+    category: 'uiux',
+    title: { en: 'Mars Agency', fa: 'مارس آژانس' },
+    client: { en: 'Mars Agency', fa: 'مارس آژانس' },
+    description: { en: 'UI/UX design for Mars Agency — coming soon.', fa: 'طراحی UI/UX برای مارس آژانس — به‌زودی.' },
+    coverLabel: { en: 'Coming soon', fa: 'به‌زودی' },
+    tags: [tag.uiDesign, tag.uxDesign],
+    role: { en: 'UI/UX designer', fa: 'طراح UI/UX' },
+    hideStory: true,
+    hideVideo: true,
+  },
   {
     slug: 'academic-hu',
     category: 'uiux',
