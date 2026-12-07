@@ -17,7 +17,7 @@ export const contactLinks: ContactLink[] = [
     href: 'https://mail.google.com/mail/?view=cm&fs=1&to=Dibarahbar14@gmail.com',
   },
   { id: 'linkedin', label: 'LinkedIn', value: 'linkedin.com/in/dibarahbar', href: 'https://www.linkedin.com/in/dibarahbar' },
-  { id: 'instagram', label: 'Instagram', value: '@dibarahbar_design', href: 'https://www.instagram.com/dibarahbar_design' },
+  { id: 'instagram', label: 'Instagram', value: '@diiiibarahbar', href: 'https://www.instagram.com/diiiibarahbar/' },
   { id: 'telegram', label: 'Telegram', value: 't.me/DibaRahbar_Design', href: 'https://t.me/DibaRahbar_Design' },
 ]
 
