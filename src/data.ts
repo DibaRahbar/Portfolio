@@ -674,17 +674,41 @@ const allProjects: Project[] = [
     resultImages: [1, 2, 3, 4, 5, 6, 11, 29, 27, 26, 22, 14, 41, 43, 45, 61, 64, 65, 66, 68].map(i => `Image/jewelry/${i}.jpg`),
     hideStory: true,
   },
-  // Waiting for its content: name, text and photos.
   {
-    slug: 'new-campaign',
+    slug: 'avocado-skincare-campaign',
     category: 'social',
     folder: 'creative-campaigns',
-    title: { en: 'New Campaign', fa: 'کمپین جدید' },
-    description: { en: 'Coming soon.', fa: 'به‌زودی.' },
-    coverLabel: { en: 'Coming soon', fa: 'به‌زودی' },
-    tags: [tag.campaign],
+    title: { en: 'Avocado & Eye Care', fa: 'آووکادو و مراقبت چشم' },
+    description: {
+      en: 'Speculative · A single-product campaign for Kiehl’s avocado eye cream.',
+      fa: 'پروژه‌ی فرضی · کمپین تک‌محصولی برای کرم دور چشم آووکادوی Kiehl’s.',
+    },
+    sections: [
+      {
+        title: { en: 'HOW IT WAS MADE', fa: 'چطور ساخته شد' },
+        body: {
+          en: 'Created with AI-assisted visual tools, art-directed around a cohesive palette of soft greens, creamy textures and natural light. Avocado, botanical elements and glossy oil details bring the product\'s key ingredient to life through a series of refined compositions.',
+          fa: 'ساخته‌شده با ابزارهای تصویرسازی هوش مصنوعی، با کارگردانی هنری بر پایه‌ی پالتی یکدست از سبزهای ملایم، بافت‌های کرمی و نور طبیعی. آووکادو، عناصر گیاهی و جزئیات براق روغن، ماده‌ی اصلی محصول را در مجموعه‌ای از ترکیب‌بندی‌های ظریف زنده می‌کنند.',
+        },
+      },
+      {
+        title: { en: 'DESCRIPTION', fa: 'توضیحات' },
+        body: {
+          en: 'A fictional creative campaign for Kiehl’s Creamy Eye Treatment with Avocado. Combining fresh botanical elements, rich creamy textures and elegant product photography, the visuals create a natural yet luxurious skincare identity. Independent AI concept, not affiliated with Kiehl’s.',
+          fa: 'یک کمپین خلاق فرضی برای کرم دور چشم آووکادوی Kiehl’s. ترکیب عناصر تازه‌ی گیاهی، بافت‌های غنی و کرمی و عکاسی ظریف محصول، هویتی طبیعی و در عین حال لوکس برای مراقبت پوست می‌سازد. ایده‌ی مستقل ساخته‌شده با هوش مصنوعی، بدون وابستگی به Kiehl’s.',
+        },
+      },
+    ],
+    tags: [
+      { en: 'Creative Direction', fa: 'کارگردانی خلاق' },
+      { en: 'AI Art Direction', fa: 'کارگردانی هنری با هوش مصنوعی' },
+      { en: 'AI Visuals', fa: 'تصاویر هوش مصنوعی' },
+    ],
+    tagsHeading: { en: 'SERVICES', fa: 'خدمات' },
     role: { en: 'Creative Director & AI Art Director', fa: 'کارگردان خلاق و کارگردان هنری هوش مصنوعی' },
-    resultImages: [],
+    coverImage: 'Image/avocado/1.webp',
+    coverFocus: '50% 33%',
+    resultImages: ['1.webp', '2.jpg', '3.webp', '4.webp', '5.webp', '6.webp', '7.jpg', '8.webp', '9.jpg', '10.webp'].map(f => `Image/avocado/${f}`),
     hideStory: true,
   },
 ]
